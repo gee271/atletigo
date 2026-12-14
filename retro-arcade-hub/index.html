@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AtletiGo! — Retro Track &amp; Field</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="portrait-shell">
+    <!-- 1. TOP DOCK: Credit + Header + Hub Stats + Category Filter -->
+    <section class="top-dock">
+      <div class="creator-bar">
+        <span class="creator-credit">Created by Gee271</span>
+      </div>
+
+      <header class="top-bar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+          </div>
+          <div class="title-row">
+            <h1>AtletiGo!</h1>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-tentang" class="pill-btn pill-compact pill-tentang" type="button" aria-label="Tentang Aplikasi" title="Tentang AtletiGo!">
+            <span>Tentang</span>
+          </button>
+
+          <button id="btn-help" class="pill-btn pill-icon-only" type="button" aria-label="Info &amp; Kontrol" title="Info &amp; Kontrol (?)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </button>
+
+          <button id="btn-mute" class="pill-btn pill-icon-only" type="button" aria-label="Toggle Audio" title="Mute / Unmute (M)">
+            <svg id="icon-sound-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+            <svg id="icon-sound-off" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <span id="mute-label" class="sr-only">SFX On</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Compact Neo-Brutalist Summary HUD -->
+      <div class="hud-strip" aria-live="polite">
+        <div class="hud-card">
+          <span class="hud-label">CABANG</span>
+          <div class="hud-metric">8</div>
+          <div class="hud-sub">TRACK &amp; FIELD</div>
+        </div>
+
+        <div class="hud-card hud-center">
+          <span class="hud-label">REKOR TERCATAT</span>
+          <div id="hud-records-val" class="hud-metric hud-gold">0 / 8</div>
+          <div class="hud-sub">PERSONAL BEST</div>
+        </div>
+
+        <div class="hud-card">
+          <span class="hud-label">PILIHAN</span>
+          <div id="hud-selected-num" class="hud-metric">#01</div>
+          <div id="hud-selected-cat" class="hud-sub">LOMPAT</div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-strip" role="tablist" aria-label="Filter Kategori Game">
+        <button class="filter-tab is-active" data-filter="all" type="button" role="tab" aria-selected="true">
+          Semua <span class="tab-count">8</span>
+        </button>
+        <button class="filter-tab" data-filter="jump" type="button" role="tab" aria-selected="false">
+          Lompat <span class="tab-count">3</span>
+        </button>
+        <button class="filter-tab" data-filter="throw" type="button" role="tab" aria-selected="false">
+          Lempar <span class="tab-count">3</span>
+        </button>
+        <button class="filter-tab" data-filter="run" type="button" role="tab" aria-selected="false">
+          Lari <span class="tab-count">2</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. MIDDLE SECTION: Vertical Game Selection Menu -->
+    <main class="menu-stage" aria-label="Daftar Pilihan Game">
+      <div id="game-list" class="game-list">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </main>
+
+    <!-- 3. BOTTOM SECTION: Compact Keyboard & Navigation Hint -->
+    <footer class="bottom-bar">
+      <span class="bottom-hint">KEY: ↑/↓ PILIH · ENTER MAIN · 1-8 CEPAT</span>
+      <span class="bottom-status" id="bottom-status">SIAP BERTANDING</span>
+    </footer>
+  </div>
+
+  <!-- Tentang Modal -->
+  <div id="modal-tentang" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tentang-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="tentang-title">Tentang Aplikasi</h2>
+        <button id="btn-close-tentang" class="modal-close" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="about-badge-row">
+          <span class="about-brand-pill">AtletiGo!</span>
+          <span class="about-dev-pill">by gee271</span>
+        </div>
+        <p class="modal-intro">
+          <strong>AtletiGo!</strong> adalah portal game arcade atletik retro bergaya <em>Neo-Brutalist</em> yang menghadirkan berbagai cabang olahraga lintasan dan lapangan dalam satu tempat.
+        </p>
+        <p class="modal-intro">
+          Setiap game dirancang ringkas dengan kontrol cepat, efek suara 8-bit, serta pencatatan <strong>Personal Best</strong> otomatis di browser Anda.
+        </p>
+        <div class="about-dev-card">
+          <div class="about-dev-label">PENGEMBANG</div>
+          <div class="about-dev-name">gee271</div>
+          <div class="about-dev-desc">Dibuat dengan semangat arcade klasik &amp; desain web modern.</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-tentang-ok" class="pill-btn pill-primary modal-ok-btn" type="button">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="modal-help" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="help-title">Tentang AtletiGo!</h2>
+        <button id="btn-close-help" class="modal-close" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">
+          <strong>AtletiGo!</strong> adalah arena hub untuk 8 cabang olahraga atletik retro 8-bit dalam format vertikal 9:16.
+        </p>
+        <ul class="help-list">
+          <li><strong>Navigasi Menu:</strong> Klik kartu game atau gunakan tombol <code>↑</code> / <code>↓</code> lalu tekan <code>ENTER</code>.</li>
+          <li><strong>Shortcut Cepat:</strong> Tekan angka <code>1</code>–<code>8</code> untuk langsung membuka cabang pilihan.</li>
+          <li><strong>Rekor Otomatis:</strong> Skor <em>Personal Best</em> dari setiap game dibaca langsung dari penyimpanan lokal browser.</li>
+          <li><strong>Kembali ke Hub:</strong> Gunakan tombol <code>← AtletiGo!</code> di pojok kiri atas setiap game.</li>
+        </ul>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-help-ok" class="pill-btn pill-primary modal-ok-btn" type="button">Siap Main!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sfx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

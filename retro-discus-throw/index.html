@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Discus Go! — Retro Discus Throw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="portrait-shell">
+    <!-- 1. TOP SECTION: Credit + Compact Header + Compact Stats HUD -->
+    <section class="top-dock">
+      <div class="creator-bar">
+        <a href="../retro-arcade-hub/index.html" class="hub-back-chip" aria-label="Kembali ke AtletiGo!" title="Kembali ke AtletiGo!">← AtletiGo!</a>
+        <span class="creator-credit">Created by Gee271</span>
+      </div>
+      <header class="top-bar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8" />
+              <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+              <path d="M4.5 7.5A9.5 9.5 0 0 1 16.5 4.5" />
+            </svg>
+          </div>
+          <div class="title-row">
+            <h1>Discus Go!</h1>
+            <span class="edition-badge">’85</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-characters" class="pill-btn pill-compact" type="button" aria-label="Ganti Karakter" title="Ganti Karakter (C)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span class="btn-short-label">Atlet</span>
+          </button>
+
+          <button id="btn-help" class="pill-btn pill-icon-only" type="button" aria-label="Cara Bermain" title="Cara Bermain (?)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </button>
+
+          <button id="btn-mute" class="pill-btn pill-icon-only" type="button" aria-label="Toggle Audio" title="Mute / Unmute (M)">
+            <svg id="icon-sound-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+            <svg id="icon-sound-off" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <span id="mute-label" class="sr-only">SFX On</span>
+          </button>
+
+          <button id="btn-restart" class="pill-btn pill-primary pill-icon-only" type="button" aria-label="Throw Again" title="Lempar Lagi (R)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Compact Neo-Brutalist Stats HUD -->
+      <div class="hud-strip" aria-live="polite">
+        <!-- Spin Speed Card -->
+        <div class="hud-card hud-speed">
+          <div class="hud-top-row">
+            <span class="hud-label">SPIN</span>
+            <div class="hud-next-keys" aria-label="Alternating spin step indicator">
+              <span id="hud-next-l" class="step-dot is-active">L</span>
+              <span id="hud-next-r" class="step-dot">R</span>
+            </div>
+          </div>
+          <div class="speed-readout">
+            <span id="hud-speed-val" class="hud-metric">0.0</span>
+            <span class="hud-unit">m/s</span>
+          </div>
+          <div class="speed-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="hud-speed-bar" class="speed-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Center Telemetry Card -->
+        <div id="hud-center-card" class="hud-card hud-center">
+          <span id="hud-center-label" class="hud-label">BALANCE</span>
+          <div id="hud-center-val" class="hud-metric">5.5 s</div>
+        </div>
+
+        <!-- Best Distance Card -->
+        <div class="hud-card hud-best">
+          <div class="hud-top-row">
+            <span class="hud-label">BEST</span>
+            <svg class="trophy-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+          </div>
+          <div id="hud-best-val" class="hud-metric hud-gold">--.-- m</div>
+          <div id="hud-history" class="hud-sub">READY</div>
+        </div>
+      </div>
+
+      <!-- Active Character Compact Strip -->
+      <div id="hud-char-badge" class="hud-char-strip" aria-label="Karakter aktif">
+        <div class="char-strip-left">
+          <span id="hud-char-dot" class="char-dot"></span>
+          <span id="hud-char-name" class="char-badge-name">Bagas</span>
+          <span id="hud-char-ability" class="char-badge-ability">Quick Spin (+24% Accel)</span>
+        </div>
+        <span class="char-strip-hint">KEY: Z/X + SPACE</span>
+      </div>
+    </section>
+
+    <!-- 2. MIDDLE SECTION: Portrait 16-Bit Game Canvas + Result Overlay -->
+    <main class="stage-card">
+      <!-- Result Overlay Card (Solid Neo-Brutalist, Zero Bleed-Through) -->
+      <div id="result-overlay" class="result-overlay hidden" role="region" aria-label="Hasil Lemparan">
+        <div id="result-card-box" class="result-card-box">
+          <div class="result-head">
+            <span id="res-status-badge" class="res-status-badge">GOOD THROW</span>
+            <span id="res-record-badge" class="res-record-badge hidden">★ NEW RECORD</span>
+          </div>
+
+          <div id="res-distance" class="res-distance">0.00 m</div>
+          <div id="res-telemetry" class="res-telemetry">38° · 25.4 m/s · Bagas [Quick Spin]</div>
+
+          <div class="result-actions">
+            <button id="btn-download-card" class="res-btn res-btn-download" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download PNG</span>
+            </button>
+
+            <button id="btn-share-card" class="res-btn res-btn-share" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+              <span>Share</span>
+            </button>
+          </div>
+
+          <div class="result-secondary-actions">
+            <button id="btn-result-retry" class="res-link-btn is-primary" type="button">↻ Lempar Lagi [R]</button>
+            <button id="btn-result-char" class="res-link-btn" type="button">Ganti Atlet</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crisp Portrait 16-Bit Canvas -->
+      <canvas id="game-canvas" width="480" height="500" aria-label="Discus Go! Game Canvas"></canvas>
+    </main>
+
+    <!-- 3. BOTTOM SECTION (THUMB ZONE): Ergonomic Touch Controls -->
+    <section class="control-deck" aria-label="Kontrol Permainan">
+      <div class="run-controls">
+        <button id="btn-run-left" class="ctrl-btn ctrl-run" type="button">
+          <div class="ctrl-main">
+            <span class="ctrl-icon" aria-hidden="true">↺</span>
+            <span class="ctrl-title">SPIN L</span>
+          </div>
+          <span class="ctrl-keys">Z · A · ←</span>
+        </button>
+
+        <button id="btn-run-right" class="ctrl-btn ctrl-run" type="button">
+          <div class="ctrl-main">
+            <span class="ctrl-title">SPIN R</span>
+            <span class="ctrl-icon" aria-hidden="true">↻</span>
+          </div>
+          <span class="ctrl-keys">X · D · →</span>
+        </button>
+      </div>
+
+      <button id="btn-throw" class="ctrl-btn ctrl-throw" type="button">
+        <div class="ctrl-main">
+          <svg class="throw-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" />
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+            <path d="M19 5l2-2" />
+          </svg>
+          <span id="btn-throw-title" class="ctrl-title">TAHAN &amp; LEPAS LEMPAR</span>
+        </div>
+        <span class="ctrl-keys">SPACE · ↑ · W</span>
+      </button>
+    </section>
+  </div>
+
+  <!-- Character Select Modal (Shown Before Spin-Up & Accessible Anytime) -->
+  <div id="char-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="char-modal-title">
+    <div class="modal-card modal-card-portrait">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">6 ATLET CAKRAM • 3 COWOK &amp; 3 CEWEK</span>
+          <h2 id="char-modal-title">Pilih Atlet Anda</h2>
+        </div>
+        <button id="btn-close-char" class="modal-close hidden" type="button" aria-label="Tutup pemilihan karakter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="char-grid" class="char-grid" role="radiogroup" aria-label="Daftar Karakter"></div>
+
+      <div class="modal-footer modal-footer-split">
+        <div id="char-selected-summary" class="char-selected-summary">
+          Terpilih: <strong>Bagas</strong> — Quick Spin (+24% Accel)
+        </div>
+        <button id="btn-start-play" class="pill-btn pill-primary pill-lg" type="button">
+          <span>Mulai Bermain</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Instructions Modal -->
+  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-card modal-card-portrait">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">HOW TO PLAY</span>
+          <h2 id="help-modal-title">Panduan Discus Go!</h2>
+        </div>
+        <button id="btn-close-help" class="modal-close" type="button" aria-label="Tutup panduan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="guide-item">
+          <span class="guide-num">1</span>
+          <div>
+            <h3>Fase Putaran (Spin-Up)</h3>
+            <p>Ketuk bergantian <strong>SPIN L</strong> &amp; <strong>SPIN R</strong> (atau <kbd>Z</kbd>/<kbd>X</kbd>, <kbd>A</kbd>/<kbd>D</kbd>, <kbd>←</kbd>/<kbd>→</kbd>) untuk berputar di tempat. Saat mendekati kecepatan puncak, perhatikan meter <strong>MAX! SEGERA LEMPAR!</strong> agar tidak goyah.</p>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <span class="guide-num">2</span>
+          <div>
+            <h3>Hold &amp; Release + Slow-Mo Angle Assist</h3>
+            <p>Sebelum waktu habis, tahan tombol <strong>LEMPAR</strong> (atau <kbd>SPACE</kbd> / <kbd>↑</kbd>). Waktu melambat (<strong>Slow-Mo</strong>) — bidik zona hijau <strong>Sweet Spot (34°–42°)</strong> lalu lepas!</p>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <span class="guide-num">3</span>
+          <div>
+            <h3>Ability Atlet, Share &amp; Ulang Cepat</h3>
+            <p>Tiap atlet punya 1 ability unik. Setelah cakram mendarat di rumput, unduh atau bagikan Kartu Hasil PNG. Tekan <kbd>R</kbd> untuk ulang cepat dan <kbd>M</kbd> untuk mute/unmute audio.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-help-ok" class="pill-btn pill-primary" type="button">Siap Bermain</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Status Notification -->
+  <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <script src="characters.js"></script>
+  <script src="pixel16.js"></script>
+  <script src="result-card.js"></script>
+  <script src="sfx.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
